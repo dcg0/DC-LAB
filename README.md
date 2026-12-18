@@ -1,0 +1,72 @@
+<p align="center">
+  <img src="client/public/dclab-icon.png" alt="Símbolo de DC-LAB" width="128">
+</p>
+
+<h1 align="center">DC-LAB</h1>
+
+<p align="center"><strong>Laboratorio visual de electrónica en el navegador.</strong></p>
+
+DC-LAB es un prototipo educativo para armar circuitos de forma visual, editar un ejemplo de código Arduino y observar una demostración sencilla del estado de los LEDs.
+
+> **Importante:** la demostración no compila ni ejecuta firmware real, no modela el comportamiento eléctrico del circuito y no controla hardware físico. La placa Arduino Uno y los componentes son representaciones visuales.
+
+## Qué puedes hacer
+
+- Añadir, mover, seleccionar y eliminar componentes en un canvas con cuadrícula y zoom.
+- Conectar terminales y explorar una biblioteca inicial con LED, resistencia, pulsador, sensor DHT22 y zumbador.
+- Empezar desde tres plantillas: LED parpadeante, pulsador + LED o circuito vacío; cada proyecto nuevo recibe IDs propios para sus componentes y conexiones.
+- Deshacer y rehacer hasta 50 cambios. Cada arrastre de un componente se registra como una sola acción. Atajos: `Ctrl/Cmd + Z` y `Ctrl/Cmd + Shift + Z`.
+- Editar un sketch de ejemplo Blink en el editor de código.
+- Iniciar, pausar y reiniciar la demostración: `delay(n)` marca el ritmo visual de los LEDs y la consola local registra eventos. Solo se encienden visualmente los LEDs que están en la misma red de cables que el pin D13.
+- Guardar varios proyectos en el navegador e importar o exportar proyectos JSON.
+- Usar controles de teclado y una interfaz responsive en español.
+
+La indicación de conexión a D13 sigue la red de cables del dibujo: sirve como pista visual, no valida polaridad, resistencias, continuidad eléctrica ni el funcionamiento del sketch.
+
+## Empezar
+
+Necesitas Node.js y pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+El servidor de desarrollo usa el puerto `3000`, salvo que el entorno defina `PORT`.
+
+Para comprobar el proyecto y preparar la versión de producción:
+
+```bash
+pnpm check
+pnpm test
+pnpm build
+pnpm start
+```
+
+## Guardado y privacidad
+
+Los borradores y proyectos guardados se almacenan en `localStorage` del navegador actual. No se sincronizan entre dispositivos. Exporta el proyecto JSON si quieres conservar una copia fuera del navegador. La importación valida el formato y las conexiones antes de cargar el proyecto, y rechaza archivos mayores de 1 MB.
+
+## Alcance
+
+DC-LAB se encuentra en una primera etapa educativa. La demostración interpreta `delay(n)` para alternar visualmente los LEDs conectados a la red del pin D13 y registrar eventos; no interpreta realmente `setup()` o `loop()`, ni compila o emula código para Arduino, ESP32 u otras placas.
+
+## Tecnologías
+
+React 19, TypeScript, Vite, Express, tRPC y Drizzle.
+
+## Estructura principal
+
+- `client/src/pages/Home.tsx`: laboratorio interactivo y controles de edición.
+- `client/src/lib/project-history.ts`: historial undo/redo y agrupación de movimientos.
+- `client/src/lib/starter-templates.ts`: catálogo y creación de plantillas.
+- `client/src/lib/circuit-indicators.ts`: detección visual de LEDs en la red conectada a D13.
+- `client/src/lib/project-model.ts`: formato y validación de proyectos.
+- `client/src/lib/project-storage.ts`: guardado local.
+- `client/src/lib/*.test.ts`: pruebas de modelo, historial, plantillas y conexiones visuales.
+- `architecture.md`: arquitectura y dirección visual.
+- `requirements.md`: alcance y criterios de aceptación de la primera etapa.
+
+## Marca
+
+DC-LAB es una marca independiente. Arduino es una marca de Arduino AG; su nombre identifica la placa representada en esta demostración.
