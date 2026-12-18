@@ -20,7 +20,7 @@
 - **Tipografía:** Inter para interfaz y JetBrains Mono/monospace para código, terminales y datos técnicos.
 - **Esencia de marca:** un banco de pruebas accesible y visual para construir y entender electrónica en el navegador; personalidad precisa, curiosa y cercana.
 - **Voz:** microcopy breve en español. Ejemplos: «Arma el circuito. Prueba la idea.» y «La simulación está lista para recibir cambios.»
-- **Marca:** símbolo geométrico de dos trazas y una terminal, dibujado en código junto al logotipo tipográfico DC-LAB.
+- **Marca:** la portada `client/public/dclab-cover.png` presenta la identidad visual; el icono `client/public/dclab-icon.png` se usa como favicon y en accesos de inicio de iOS.
 - **Color distintivo:** verde lima eléctrico sobre carbón.
 
 ## Arquitectura de la aplicación

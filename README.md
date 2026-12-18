@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="client/public/dclab-icon.png" alt="Símbolo de DC-LAB" width="128">
+  <img src="client/public/dclab-cover.png" alt="Portada de DC-LAB: proyectos ESP32 y simulador" width="100%">
+</p>
+
+<p align="center">
+  <img src="client/public/dclab-icon.png" alt="Icono de la aplicación DC-LAB" width="96">
 </p>
 
 <h1 align="center">DC-LAB</h1>
@@ -8,6 +12,8 @@
 
 DC-LAB es un prototipo educativo para armar circuitos de forma visual, editar un ejemplo de código Arduino y observar una demostración sencilla del estado de los LEDs.
 
+> **Alcance de hardware:** la portada menciona ESP32, pero el laboratorio disponible actualmente representa una placa Arduino Uno y no emula hardware ESP32.
+>
 > **Importante:** la demostración no compila ni ejecuta firmware real, no modela el comportamiento eléctrico del circuito y no controla hardware físico. La placa Arduino Uno y los componentes son representaciones visuales.
 
 ## Qué puedes hacer
@@ -64,7 +70,7 @@ React 19, TypeScript, Vite, Express, tRPC y Drizzle.
 - `client/src/lib/project-model.ts`: formato y validación de proyectos.
 - `client/src/lib/project-storage.ts`: guardado local.
 - `client/src/lib/*.test.ts`: pruebas de modelo, historial, plantillas y conexiones visuales.
-- `architecture.md`: arquitectura y dirección visual.
+- `architecture.md`: arquitectura, dirección visual y assets de marca.
 - `requirements.md`: alcance y criterios de aceptación de la primera etapa.
 
 ## Marca
