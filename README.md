@@ -49,6 +49,12 @@ pnpm build
 pnpm start
 ```
 
+## Simulador en línea y publicación
+
+Abre el laboratorio en **https://dcg0.github.io/DC-LAB/**. GitHub Pages publica los archivos estáticos desde la raíz de `main`.
+
+Después de modificar el simulador, regenera los archivos de la web con `pnpm prepare:pages` y confirma tanto el código fuente como los archivos generados en el mismo commit. Los archivos de `dclab-assets/`, `api/platform/config.js`, `index.html`, las imágenes de la raíz y `.nojekyll` son parte de la publicación; no edites los archivos generados a mano. El script sustituye el contenido de `dclab-assets/`.
+
 ## Guardado y privacidad
 
 Los borradores y proyectos guardados se almacenan en `localStorage` del navegador actual. No se sincronizan entre dispositivos. Exporta el proyecto JSON si quieres conservar una copia fuera del navegador. La importación valida el formato y las conexiones antes de cargar el proyecto, y rechaza archivos mayores de 1 MB.
