@@ -4,6 +4,11 @@ patchedDependencies:
   wouter@3.7.1: patches/wouter@3.7.1.patch
 overrides:
   tailwindcss>nanoid: 3.3.7
+  'vite@7.3.8>rollup': 4.71.1
+  'react-markdown@10.1.0>mdast-util-to-hast': 13.2.2
+  'remark-rehype@11.1.2>mdast-util-to-hast': 13.2.2
+  'hast-util-raw@9.1.0>mdast-util-to-hast': 13.2.2
+  'hast-util-to-html@9.0.5>mdast-util-to-hast': 13.2.2
 onlyBuiltDependencies:
   - '@tailwindcss/oxide'
   - esbuild
