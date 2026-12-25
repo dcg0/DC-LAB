@@ -79,6 +79,12 @@ React 19, TypeScript, Vite, Express, tRPC y Drizzle.
 - `architecture.md`: arquitectura, dirección visual y assets de marca.
 - `requirements.md`: alcance y criterios de aceptación de la primera etapa.
 
+## Seguridad y mantenimiento
+
+El `.gitignore` de este repositorio es la base universal para los repositorios hermanos de DC-LAB; cada uno la adapta conservando sus reglas específicas.
+
+**Dependabot — `picomatch`:** la ejecución [51546881142](https://github.com/dcg0/DC-LAB/actions/runs/51546881142) no pudo aplicar la actualización de seguridad. Al comprobar el registro npm, `4.0.7` es la versión más reciente de la serie 4.x y el propio informe de Dependabot marca esa serie hasta `4.0.7` como afectada; todavía no hay una versión corregida compatible disponible. Se conserva el rango compatible sin forzar un cambio mayor y se revisará cuando exista una versión parcheada.
+
 ## Marca
 
 DC-LAB es una marca independiente. Arduino es una marca de Arduino AG; su nombre identifica la placa representada en esta demostración.
