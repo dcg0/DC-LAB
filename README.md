@@ -88,3 +88,4 @@ El `.gitignore` de este repositorio es la base universal para los repositorios h
 ## Marca
 
 DC-LAB es una marca independiente. Arduino es una marca de Arduino AG; su nombre identifica la placa representada en esta demostración.
+> **Nota:** el `.gitignore` de este repositorio sigue el estándar universal de DC-LAB, adaptado a este proyecto conservando sus reglas específicas.
