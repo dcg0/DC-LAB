@@ -22,6 +22,7 @@ overrides:
   'hast-util-to-html@9.0.5>mdast-util-to-hast': 13.2.2
 minimumReleaseAgeExclude:
   - katex
+  - tar
 onlyBuiltDependencies:
   - '@tailwindcss/oxide'
   - esbuild
