@@ -20,6 +20,8 @@ overrides:
   'remark-rehype@11.1.2>mdast-util-to-hast': 13.2.2
   'hast-util-raw@9.1.0>mdast-util-to-hast': 13.2.2
   'hast-util-to-html@9.0.5>mdast-util-to-hast': 13.2.2
+minimumReleaseAgeExclude:
+  - katex
 onlyBuiltDependencies:
   - '@tailwindcss/oxide'
   - esbuild
