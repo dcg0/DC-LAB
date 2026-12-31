@@ -1,7 +1,8 @@
 import { COOKIE_NAME, ONE_YEAR_MS, OAUTH_STATE_COOKIE, decodeOAuthState } from "@shared/const";
 import { parse as parseCookieHeader } from "cookie";
-import type { Express, Request, Response } from "express";
+import type { Express, NextFunction, Request, Response } from "express";
 import { getSessionCookieOptions } from "./cookies";
+import { rateLimit } from "./rateLimit";
 import { classifyAuthError, sdk } from "./sdk";
 
 function getQueryParam(req: Request, key: string): string | undefined {
@@ -10,7 +11,19 @@ function getQueryParam(req: Request, key: string): string | undefined {
 }
 
 export function registerOAuthRoutes(app: Express) {
-  app.get("/api/oauth/callback", async (req: Request, res: Response) => {
+  // Bound authorization callbacks per client to stop credential-stuffing loops.
+  const oauthCallbackLimiter = rateLimit({ max: 20, windowMs: 60_000 });
+  app.get("/api/oauth/callback", async (req: Request, res: Response, next: NextFunction) => {
+    let allowed = false;
+    oauthCallbackLimiter(req, res, () => {
+      allowed = true;
+    });
+    if (!allowed) return;
+    await handleOAuthCallback(req, res).catch(next);
+  });
+}
+
+async function handleOAuthCallback(req: Request, res: Response) {
     const code = getQueryParam(req, "code");
     const state = getQueryParam(req, "state");
 
@@ -54,5 +67,4 @@ export function registerOAuthRoutes(app: Express) {
       console.error(`[OAuth] Callback failed (${classifyAuthError(error)})`);
       res.status(500).json({ error: "OAuth callback failed" });
     }
-  });
 }

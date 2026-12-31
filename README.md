@@ -6,6 +6,13 @@
   <img src="client/public/dclab-icon.png" alt="Icono de la aplicación DC-LAB" width="96">
 </p>
 
+<p align="center">
+  <a href="https://github.com/dcg0/DC-LAB/actions/workflows/ci.yml"><img src="https://github.com/dcg0/DC-LAB/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/dcg0/DC-LAB/actions/workflows/security.yml"><img src="https://github.com/dcg0/DC-LAB/actions/workflows/security.yml/badge.svg" alt="Static security checks"></a>
+  <a href="https://github.com/dcg0/DC-LAB/actions/workflows/dynamic/github-code-scanning/codeql"><img src="https://github.com/dcg0/DC-LAB/actions/workflows/dynamic%2Fgithub-code-scanning%2Fcodeql/badge.svg" alt="CodeQL"></a>
+  <a href="https://github.com/dcg0/DC-LAB/blob/main/LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-green?style=flat" alt="Licencia MIT"></a>
+</p>
+
 <h1 align="center">DC-LAB</h1>
 
 <p align="center"><strong>Laboratorio visual de electrónica en el navegador.</strong></p>
