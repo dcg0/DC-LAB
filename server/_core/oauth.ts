@@ -1,8 +1,8 @@
 import { COOKIE_NAME, ONE_YEAR_MS, OAUTH_STATE_COOKIE, decodeOAuthState } from "@shared/const";
 import { parse as parseCookieHeader } from "cookie";
-import type { Express, NextFunction, Request, Response } from "express";
+import type { Express, Request, Response } from "express";
 import { getSessionCookieOptions } from "./cookies";
-import { rateLimit } from "./rateLimit";
+import rateLimit from "express-rate-limit";
 import { classifyAuthError, sdk } from "./sdk";
 
 function getQueryParam(req: Request, key: string): string | undefined {
@@ -12,14 +12,9 @@ function getQueryParam(req: Request, key: string): string | undefined {
 
 export function registerOAuthRoutes(app: Express) {
   // Bound authorization callbacks per client to stop credential-stuffing loops.
-  const oauthCallbackLimiter = rateLimit({ max: 20, windowMs: 60_000 });
-  app.get("/api/oauth/callback", async (req: Request, res: Response, next: NextFunction) => {
-    let allowed = false;
-    oauthCallbackLimiter(req, res, () => {
-      allowed = true;
-    });
-    if (!allowed) return;
-    await handleOAuthCallback(req, res).catch(next);
+  const oauthCallbackLimiter = rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: true, legacyHeaders: false });
+  app.get("/api/oauth/callback", oauthCallbackLimiter, async (req: Request, res: Response) => {
+    await handleOAuthCallback(req, res);
   });
 }
 

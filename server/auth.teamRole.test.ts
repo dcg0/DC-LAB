@@ -435,7 +435,7 @@ describe("server-owned team role", () => {
   it("OAuth login persists its role and seeds freshness only after success", async () => {
     const { registerOAuthRoutes } = await import("./_core/oauth");
     let callback!: (req: any, res: any) => Promise<void>;
-    registerOAuthRoutes({ get: (_: string, handler: typeof callback) => { callback = handler; } } as never);
+    registerOAuthRoutes({ get: (_: string, ...handlers: Array<typeof callback>) => { callback = handlers[handlers.length - 1]; } } as never);
     const state = Buffer.from(JSON.stringify({ redirectUri: "https://site.example/api/oauth/callback", nonce: "nonce-test" })).toString("base64");
     const req = { query: { code: "code-test", state }, headers: { cookie: "" } };
     const res: any = { clearCookie: vi.fn(), cookie: vi.fn(), redirect: vi.fn(), status: vi.fn(() => res), json: vi.fn() };
@@ -458,7 +458,7 @@ describe("server-owned team role", () => {
     const { registerOAuthRoutes } = await import("./_core/oauth");
     const { OAUTH_STATE_COOKIE } = await import("../shared/const");
     let callback!: (req: any, res: any) => Promise<void>;
-    registerOAuthRoutes({ get: (_: string, handler: typeof callback) => { callback = handler; } } as never);
+    registerOAuthRoutes({ get: (_: string, ...handlers: Array<typeof callback>) => { callback = handlers[handlers.length - 1]; } } as never);
     const state = Buffer.from(JSON.stringify({ redirectUri: "https://site.example/api/oauth/callback", nonce: "nonce-test" })).toString("base64");
     const res: any = { clearCookie: vi.fn(), cookie: vi.fn(), redirect: vi.fn(), status: vi.fn(() => res), json: vi.fn() };
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
