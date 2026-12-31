@@ -5,6 +5,7 @@ import { nanoid } from "nanoid";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
+import rateLimit from "express-rate-limit";
 
 export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
@@ -22,7 +23,10 @@ export async function setupVite(app: Express, server: Server) {
   });
 
   app.use(vite.middlewares);
-  app.use("*", async (req, res, next) => {
+  // Dev-only fallback reads the template from disk per request; bound it
+  // so a runaway client cannot force unbounded fs reads.
+  const devFallbackLimiter = rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: true, legacyHeaders: false });
+  app.use("*", devFallbackLimiter, async (req, res, next) => {
     const url = req.originalUrl;
 
     try {
@@ -60,14 +64,16 @@ export function serveStatic(app: Express) {
   }
 
   app.use(express.static(distPath));
+  // Bound the sendFile fallthroughs below (filesystem access per request).
+  const staticFallbackLimiter = rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: true, legacyHeaders: false });
 
   // the app's not-found page keeps a real 404 status for crawlers
-  app.get("/404", (_req, res) => {
+  app.get("/404", staticFallbackLimiter, (_req, res) => {
     res.status(404).sendFile(path.resolve(distPath, "index.html"));
   });
 
   // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
+  app.use("*", staticFallbackLimiter, (_req, res) => {
     res.sendFile(path.resolve(distPath, "index.html"));
   });
 }
